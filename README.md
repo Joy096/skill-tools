@@ -60,3 +60,17 @@ python3 scan-to-clean-pdf/digi.py compare скан.jpg готово.pdf -o св�
 
 Нужны Python 3, `xmllint` (пакет `libxml2-utils`), для `crops.py` ещё `cv2`, `numpy` и `pdftoppm`, для просмотра `verovio` и `cairosvg`.
 Сами ноты сюда не класть.
+
+## ukrainian-translation
+
+| Файл | Что делает |
+|---|---|
+| `retext.py` | Меняет текст на сканах и в PDF на перевод: находит облачка, подписи и аккорды, стирает оригинал, вписывает новый текст, проверяет результат. Рисунки и ноты не трогает. |
+| `retext.md` | Инструкция к `retext.py`. |
+
+Нужны Python 3 с `cv2`, `numpy`, `Pillow`, программы `pdftoppm` и `tesseract`, шрифт с украинскими буквами (для облачков Comic Relief).
+
+```
+python3 ukrainian-translation/retext.py blocks книга.pdf -p 8 -o work --lang ita --chords
+python3 ukrainian-translation/retext.py apply work/zadanie.json -o "книга (укр).pdf" --bw
+```
