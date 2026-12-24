@@ -45,3 +45,18 @@ python3 scan-to-clean-pdf/digi.py cut скан.jpg 1200,2500,1800,3100 -o печ
 ```
 python3 scan-to-clean-pdf/digi.py compare скан.jpg готово.pdf -o сверка
 ```
+
+## sheet-music-to-dorico
+
+Ноты для классической гитары в MusicXML для Dorico.
+
+| Файл | Что делает |
+|---|---|
+| `dorico.py` | Собирает MusicXML из короткой записи нот, проверяет его и сравнивает с экспортом из Dorico. |
+| `dorico.md` | Как записывать ноты для `dorico.py`. |
+| `crops.py` | Режет фото или PDF нот на увеличенные строки. |
+| `musicxml.md` | Что Dorico импортирует из MusicXML, а что нет. |
+| `pamyatka.md` | Памятка по ручному вводу в Dorico. |
+
+Нужны Python 3, `xmllint` (пакет `libxml2-utils`), для `crops.py` ещё `cv2`, `numpy` и `pdftoppm`, для просмотра `verovio` и `cairosvg`.
+Сами ноты сюда не класть.
